@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="sUt-HO-k9b">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Championship List-->
+        <scene sceneID="4Fm-IU-Yc2">
+            <objects>
+                <tableViewController id="hrW-St-nEj" customClass="CompetitionsTableViewController" customModule="PostRequestApi" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="agF-xG-t7f">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="cell" rowHeight="100" id="CgB-jQ-C04" customClass="TableViewCell" customModule="PostRequestApi" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="50" width="375" height="100"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="CgB-jQ-C04" id="DLs-4m-0wM">
+                                    <rect key="frame" x="0.0" y="0.0" width="375" height="100"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="3Jw-jz-9tJ">
+                                            <rect key="frame" x="16" y="5" width="90" height="90"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="90" id="MIl-BW-da8"/>
+                                                <constraint firstAttribute="width" constant="90" id="kQZ-0Q-P8Q"/>
+                                            </constraints>
+                                        </imageView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="gjM-9q-QMJ">
+                                            <rect key="frame" x="126" y="16.5" width="223" height="67"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Superliga" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Wj-ES-eHI">
+                                                    <rect key="frame" x="0.0" y="0.0" width="223" height="17"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Season: " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hm9-iU-he3">
+                                                    <rect key="frame" x="0.0" y="25" width="223" height="17"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Organizer: " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8B7-k1-pQh">
+                                                    <rect key="frame" x="0.0" y="50" width="223" height="17"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="gjM-9q-QMJ" firstAttribute="centerY" secondItem="DLs-4m-0wM" secondAttribute="centerY" id="0Zc-cB-fIR"/>
+                                        <constraint firstItem="3Jw-jz-9tJ" firstAttribute="leading" secondItem="DLs-4m-0wM" secondAttribute="leading" constant="16" id="IIB-Xz-b6f"/>
+                                        <constraint firstItem="3Jw-jz-9tJ" firstAttribute="top" secondItem="DLs-4m-0wM" secondAttribute="top" constant="5" id="ST2-jn-egs"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="gjM-9q-QMJ" secondAttribute="trailing" constant="10" id="heY-wb-fVC"/>
+                                        <constraint firstItem="gjM-9q-QMJ" firstAttribute="leading" secondItem="3Jw-jz-9tJ" secondAttribute="trailing" constant="20" id="lML-U0-R6e"/>
+                                        <constraint firstAttribute="bottom" secondItem="3Jw-jz-9tJ" secondAttribute="bottom" constant="5" id="uXq-W0-8NT"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="emblemImageView" destination="3Jw-jz-9tJ" id="NQd-OB-oZ5"/>
+                                    <outlet property="nameCompetition" destination="5Wj-ES-eHI" id="ucC-KN-Jfm"/>
+                                    <outlet property="organizerLabel" destination="8B7-k1-pQh" id="GwK-qq-AAu"/>
+                                    <outlet property="seasonLabel" destination="Hm9-iU-he3" id="uG3-M2-kzK"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="hrW-St-nEj" id="Z4L-Y0-mw3"/>
+                            <outlet property="delegate" destination="hrW-St-nEj" id="Muq-v5-bLi"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Championship List" id="w3O-OU-RO9">
+                        <barButtonItem key="rightBarButtonItem" title="Item" image="plus" catalog="system" id="kSm-6a-liz">
+                            <connections>
+                                <action selector="addCompetition:" destination="1r9-do-L9e" id="ReK-OI-fP9"/>
+                                <segue destination="uxZ-yg-moy" kind="presentation" modalPresentationStyle="fullScreen" id="uZy-cM-xSC"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gjz-Uv-jsL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="1r9-do-L9e" userLabel="Exit" sceneMemberID="exit"/>
+            </objects>
+            <point key="canvasLocation" x="1008.8" y="128.18590704647679"/>
+        </scene>
+        <!--New Competition View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="NewCompetitionViewController" customModule="PostRequestApi" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="19" translatesAutoresizingMaskIntoConstraints="NO" id="8uv-n4-zmS">
+                                <rect key="frame" x="30" y="84" width="315" height="193"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Organizer" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="D3Y-cF-Azb">
+                                        <rect key="frame" x="0.0" y="0.0" width="315" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Championship" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Lmb-WK-Zao">
+                                        <rect key="frame" x="0.0" y="53" width="315" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Start Season" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Omu-MA-4Tu">
+                                        <rect key="frame" x="0.0" y="106" width="315" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="End Season" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="XhO-G1-ek0">
+                                        <rect key="frame" x="0.0" y="159" width="315" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="8uv-n4-zmS" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="20" id="2dK-ZH-lNa"/>
+                            <constraint firstItem="8uv-n4-zmS" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="30" id="tAr-07-9eA"/>
+                            <constraint firstItem="8uv-n4-zmS" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="wDi-Le-3eO"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="1zg-qT-rkd">
+                        <barButtonItem key="leftBarButtonItem" title="Cancell" id="70p-uc-KKc">
+                            <connections>
+                                <action selector="cancellButtonPressed:" destination="BYZ-38-t0r" id="Nhm-EZ-ntS"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" tag="1" title="Done" id="kLi-pR-L8I">
+                            <connections>
+                                <action selector="saveButtonPressed:" destination="BYZ-38-t0r" id="Lmm-Zn-hc2"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="competitionTF" destination="Lmb-WK-Zao" id="ChB-e4-1o7"/>
+                        <outlet property="endSeasonTF" destination="XhO-G1-ek0" id="pc4-HC-8Pd"/>
+                        <outlet property="organizerTF" destination="D3Y-cF-Azb" id="Ouq-Cc-05O"/>
+                        <outlet property="startSeasonTF" destination="Omu-MA-4Tu" id="Jeg-mG-8dZ"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2577" y="128"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="v12-r1-gCX">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="sUt-HO-k9b" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="5Zb-Xq-2qW">
+                        <rect key="frame" x="0.0" y="20" width="375" height="106"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="hrW-St-nEj" kind="relationship" relationship="rootViewController" id="uSt-mk-GrG"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="CvO-FY-fmy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="203.81679389312976" y="129.57746478873241"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Exn-Q2-ehb">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="uxZ-yg-moy" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="LHF-uX-YSL">
+                        <rect key="frame" x="0.0" y="10" width="375" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="jkS-VF-zyd"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Yxl-39-doc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1816.8" y="128.18590704647679"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="plus" catalog="system" width="128" height="113"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
