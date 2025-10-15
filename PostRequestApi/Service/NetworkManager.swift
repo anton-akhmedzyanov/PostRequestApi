@@ -57,12 +57,12 @@ enum Link {
                 }
         }
         func sendPostRequest(to url: URL, with data: Competition, completition: @escaping (Result < Competition, AFError>) -> Void) {
-            AF.request(url, method: .post, parameters: data)
+            AF.request(url, method: .post, parameters: data, encoder: JSONParameterEncoder.default)
                 .validate()
-                .responseDecodable(of: CompetitionAdapter.self) { dataResponse in
+                .responseDecodable(of: Competition.self) { dataResponse in
                     switch dataResponse.result {
-                    case .success(let competitionAdapter):
-                        let competition = Competition(from: competitionAdapter)
+                    case .success(let competition):
+                        //let competition = Competition(from: competitionAdapter)
                         completition(.success(competition))
                     case .failure(let error):
                         completition(.failure(error))

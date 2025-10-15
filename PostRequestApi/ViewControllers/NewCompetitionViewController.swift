@@ -18,6 +18,12 @@ final class NewCompetitionViewController: UIViewController {
     // MARK: - Delagate
     weak var delegate: NewCompeptitionViewControllerDelegate?
     
+    // MARK: - Override functions
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesBegan(touches, with: event)
+        view.endEditing(true)
+    }
+    
     // MARK: - IBActions
     @IBAction func saveButtonPressed(_ sender: UIBarButtonItem) {
         let competition = Competition(
@@ -29,11 +35,25 @@ final class NewCompetitionViewController: UIViewController {
                 endDate: endSeasonTF.text ?? "no date"
             )
         )
-        delegate?.sendPostRequest(with: competition)
-        dismiss(animated: true)
+        if organizerTF.text?.isEmpty == true || competitionTF.text?.isEmpty == true || competitionTF.text?.isEmpty == true || endSeasonTF.text?.isEmpty == true {
+            showalert(with: "You have empty fields!", and: "Please, try again.")
+        } else {
+            delegate?.sendPostRequest(with: competition)
+            dismiss(animated: true)
+        }
     }
     
     @IBAction func cancellButtonPressed(_ sender: UIBarButtonItem) {
         dismiss(animated: true)
+    }
+    
+    // MARK: - Private functions
+    private func showalert(with title: String, and message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "Ok", style: .cancel) { _ in
+            
+        }
+        alert.addAction(okAction)
+        present(alert, animated: true)
     }
 }
